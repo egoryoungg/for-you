@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Для Яны</title>
+  <style>
+    :root {
+      --bg: #fff6f8;
+      --card: #ffffff;
+      --text: #2a1e24;
+      --muted: #6f5a64;
+      --accent: #d94f70;
+      --accent-dark: #b93b59;
+      --soft: #fde8ee;
+      --border: #f0d4dc;
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    body {
+      margin: 0;
+      min-height: 100vh;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      background: radial-gradient(circle at top, #ffe6ee 0%, var(--bg) 55%, #f9eef7 100%);
+      color: var(--text);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+    }
+
+    .card {
+      width: 100%;
+      max-width: 560px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 28px 24px;
+      box-shadow: 0 18px 45px rgba(130, 46, 72, 0.12);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .badge {
+      display: inline-block;
+      background: var(--soft);
+      color: var(--accent-dark);
+      font-size: 13px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: 999px;
+      margin-bottom: 12px;
+    }
+
+    h1 {
+      margin: 0 0 8px;
+      font-size: 28px;
+      line-height: 1.2;
+    }
+
+    .subtitle {
+      margin: 0 0 22px;
+      color: var(--muted);
+      font-size: 15px;
+      line-height: 1.5;
+    }
+
+    .section-title {
+      font-size: 14px;
+      font-weight: 700;
+      margin: 18px 0 10px;
+    }
+
+    .options {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    .option-btn {
+      border: 1.5px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 14px;
+      padding: 12px 14px;
+      text-align: left;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: transform 0.15s ease, border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .option-btn:hover {
+      transform: translateY(-1px);
+      border-color: var(--accent);
+    }
+
+    .option-btn.active {
+      background: var(--soft);
+      border-color: var(--accent);
+      color: var(--accent-dark);
+    }
+
+    .option-note {
+      display: block;
+      margin-top: 4px;
+      font-size: 12px;
+      font-weight: 400;
+      color: var(--muted);
+    }
+
+    .chips {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .chip {
+      border: 1px solid var(--border);
+      background: #fff;
+      color: var(--text);
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-size: 13px;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease;
+    }
+
+    .chip.active {
+      background: var(--accent);
+      border-color: var(--accent);
+      color: #fff;
+    }
+
+    .datetime-row {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 10px;
+    }
+
+    label {
+      display: block;
+      font-size: 12px;
+      color: var(--muted);
+      margin-bottom: 5px;
+    }
+
+    input[type="date"],
+    input[type="time"],
+    textarea {
+      width: 100%;
+      border: 1.5px solid var(--border);
+      border-radius: 12px;
+      padding: 10px 12px;
+      font: inherit;
+      font-size: 14px;
+      color: var(--text);
+      background: #fff;
+      outline: none;
+    }
+
+    input:focus,
+    textarea:focus {
+      border-color: var(--accent);
+    }
+
+    textarea {
+      resize: vertical;
+      min-height: 68px;
+      margin-top: 10px;
+    }
+
+    .hint-box {
+      margin-top: 12px;
+      padding: 11px 13px;
+      border-radius: 12px;
+      background: #fcf4f7;
+      border: 1px dashed var(--border);
+      font-size: 13px;
+      color: var(--muted);
+      min-height: 40px;
+    }
+
+    .actions {
+      display: flex;
+      gap: 10px;
+      margin-top: 18px;
+      flex-wrap: wrap;
+    }
+
+    .btn-primary,
+    .btn-secondary,
+    .tg-link {
+      border: none;
+      border-radius: 14px;
+      padding: 12px 16px;
+      font-size: 15px;
+      font-weight: 600;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      transition: transform 0.15s ease, background 0.15s ease;
+    }
+
+    .btn-primary {
+      background: var(--accent);
+      color: #fff;
+      flex: 1;
+    }
+
+    .btn-primary:hover {
+      background: var(--accent-dark);
+      transform: translateY(-1px);
+    }
+
+    .btn-secondary {
+      background: var(--soft);
+      color: var(--accent-dark);
+    }
+
+    .tg-link {
+      background: #229ed9;
+      color: #fff;
+    }
+
+    .tg-link:hover {
+      background: #1c88bc;
+      transform: translateY(-1px);
+    }
+
+    .result {
+      display: none;
+      margin-top: 18px;
+      padding: 16px;
+      border-radius: 16px;
+      background: #fff4f7;
+      border: 1.5px solid var(--accent);
+    }
+
+    .result.show {
+      display: block;
+    }
+
+    .result p {
+      margin: 0 0 12px;
+      font-size: 14px;
+      line-height: 1.5;
+    }
+
+    .result-actions {
+      display: flex;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .tg-note {
+      margin-top: 10px;
+      font-size: 12px;
+      color: var(--muted);
+    }
+
+    .confetti {
+      position: fixed;
+      top: -12px;
+      font-size: 20px;
+      pointer-events: none;
+      animation: fall 2.4s linear forwards;
+      z-index: 999;
+    }
+
+    @keyframes fall {
+      to {
+        transform: translateY(105vh) rotate(320deg);
+        opacity: 0;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .options,
+      .datetime-row {
+        grid-template-columns: 1fr;
+      }
+    }
+  </style>
+</head>
+<body>
+  <main class="card">
+    <span class="badge">Личное приглашение</span>
+    <h1>Яна, куда пойдём?</h1>
+    <p class="subtitle">
+      Выбери формат, который тебе сейчас ближе, и укажи удобные дату и время — подстроюсь под твоё настроение.
+    </p>
+
+    <div class="section-title">1. Что тебе хочется выбрать?</div>
+    <div class="options" id="placeOptions">
+      <button
+        type="button"
+        class="option-btn active"
+        data-value="Спа"
+        data-hint="Тёплая вода, тишина и полный перезагруз — отличный план, если ты устала и хочешь выдохнуть."
+      >
+        Спа
+        <span class="option-note">Отдых, тепло и спокойный вечер</span>
+      </button>
+
+      <button
+        type="button"
+        class="option-btn"
+        data-value="Ужин в уютном месте"
+        data-hint="Неспешно поужинаем, пообщаемся и никуда не будем торопиться."
+      >
+        Ужин
+        <span class="option-note">Вкусная еда и разговор</span>
+      </button>
+
+      <button
+        type="button"
+        class="option-btn"
+        data-value="Прогулка и кофе"
+        data-hint="Лёгкий вариант без долгих сборов — пройдёмся и согреемся горячим кофе."
+      >
+        Прогулка и кофе
+        <span class="option-note">Свежий воздух и свободный темп</span>
+      </button>
+
+      <button
+        type="button"
+        class="option-btn"
+        data-value="Кино"
+        data-hint="Выберешь фильм сама, а я возьму билеты и всё к просмотру."
+      >
+        Кино
+        <span class="option-note">Фильм на твой вкус</span>
+      </button>
+    </div>
+
+    <div class="hint-box" id="hintBox">
+      Тёплая вода, тишина и полный перезагруз — отличный план, если ты устала и хочешь выдохнуть.
+    </div>
+
+    <div class="section-title">2. Какое у тебя настроение?</div>
+    <div class="chips" id="moodChips">
+      <button type="button" class="chip active" data-mood="Хочу отдохнуть">Хочу отдохнуть</button>
+      <button type="button" class="chip" data-mood="Хочу поболтать">Хочу поболтать</button>
+      <button type="button" class="chip" data-mood="Готова к сюрпризу">Готова к сюрпризу</button>
+    </div>
+
+    <div class="section-title">3. Когда тебе удобно? (дата и время)</div>
+    <div class="datetime-row">
+      <div>
+        <label for="dateInput">Дата</label>
+        <input type="date" id="dateInput" />
+      </div>
+      <div>
+        <label for="timeInput">Время</label>
+        <input type="time" id="timeInput" value="18:00" />
+      </div>
+    </div>
+
+    <textarea id="wishInput" placeholder="Если у тебя есть пожелания (например, конкретное спа или время), напиши сюда..."></textarea>
+
+    <div class="actions">
+      <button type="button" class="btn-secondary" id="surpriseBtn">Выбрать наугад</button>
+      <button type="button" class="btn-primary" id="confirmBtn">Подтвердить выбор</button>
+    </div>
+
+    <section class="result" id="resultBox" aria-live="polite">
+      <p id="resultText"></p>
+      <div class="result-actions">
+        <a class="tg-link" id="tgLink" href="#" target="_blank" rel="noopener noreferrer">Отправить в Telegram (@egoryoungg)</a>
+        <button type="button" class="btn-secondary" id="copyBtn">Скопировать ответ</button>
+      </div>
+      <div class="tg-note">Если Telegram откроется без текста, нажми «Скопировать ответ» и вставь сообщение в чат с @egoryoungg.</div>
+    </section>
+  </main>
+
+  <script>
+    const tgUsername = "egoryoungg";
+    const optionButtons = Array.from(document.querySelectorAll(".option-btn"));
+    const moodButtons = Array.from(document.querySelectorAll(".chip"));
+    const hintBox = document.getElementById("hintBox");
+    const dateInput = document.getElementById("dateInput");
+    const timeInput = document.getElementById("timeInput");
+    const wishInput = document.getElementById("wishInput");
+    const surpriseBtn = document.getElementById("surpriseBtn");
+    const confirmBtn = document.getElementById("confirmBtn");
+    const resultBox = document.getElementById("resultBox");
+    const resultText = document.getElementById("resultText");
+    const tgLink = document.getElementById("tgLink");
+    const copyBtn = document.getElementById("copyBtn");
+
+    let selectedPlace = "Спа";
+    let selectedMood = "Хочу отдохнуть";
+    let lastMessage = "";
+
+    const tomorrow = new Date();
+    tomorrow.setDate(tomorrow.getDate() + 1);
+    dateInput.value = tomorrow.toISOString().split("T")[0];
+
+    function selectOption(btn) {
+      optionButtons.forEach((b) => b.classList.remove("active"));
+      btn.classList.add("active");
+      selectedPlace = btn.dataset.value;
+      hintBox.textContent = btn.dataset.hint;
+    }
+
+    optionButtons.forEach((btn) => {
+      btn.addEventListener("click", () => selectOption(btn));
+    });
+
+    moodButtons.forEach((chip) => {
+      chip.addEventListener("click", () => {
+        moodButtons.forEach((c) => c.classList.remove("active"));
+        chip.classList.add("active");
+        selectedMood = chip.dataset.mood;
+      });
+    });
+
+    surpriseBtn.addEventListener("click", () => {
+      const randomIndex = Math.floor(Math.random() * optionButtons.length);
+      selectOption(optionButtons[randomIndex]);
+    });
+
+    function formatDate(isoDate) {
+      if (!isoDate) return "дату обсудим";
+      const [year, month, day] = isoDate.split("-");
+      return `${day}.${month}.${year}`;
+    }
+
+    function launchConfetti() {
+      const symbols = ["✨", "💗", "🌸", "🫧"];
+      for (let i = 0; i < 16; i += 1) {
+        const el = document.createElement("span");
+        el.className = "confetti";
+        el.textContent = symbols[i % symbols.length];
+        el.style.left = `${Math.random() * 100}vw`;
+        el.style.animationDelay = `${Math.random() * 0.4}s`;
+        document.body.appendChild(el);
+        setTimeout(() => el.remove(), 2800);
+      }
+    }
+
+    confirmBtn.addEventListener("click", () => {
+      const dateStr = formatDate(dateInput.value);
+      const timeStr = timeInput.value || "время уточним";
+      const wish = wishInput.value.trim();
+
+      lastMessage = `Яна выбрала: ${selectedPlace}. Настроение: ${selectedMood}. Дата и время: ${dateStr}, ${timeStr}.`;
+      if (wish) {
+        lastMessage += ` Пожелание: ${wish}`;
+      }
+
+      tgLink.href = `tg://resolve?domain=${tgUsername}&text=${encodeURIComponent(lastMessage)}`;
+      resultText.textContent = `Договорились, Яна! ${lastMessage}`;
+      resultBox.classList.add("show");
+      copyBtn.textContent = "Скопировать ответ";
+      launchConfetti();
+    });
+
+    copyBtn.addEventListener("click", async () => {
+      if (!lastMessage) return;
+      try {
+        await navigator.clipboard.writeText(lastMessage);
+        copyBtn.textContent = "Скопировано";
+      } catch {
+        copyBtn.textContent = "Выдели текст выше";
+      }
+    });
+  </script>
+</body>
+</html>
